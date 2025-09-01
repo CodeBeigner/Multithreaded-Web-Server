@@ -1,0 +1,382 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages for ATS optimization and better formatting
+\usepackage[
+    ignoreheadfoot, % set margins without considering header and footer
+    top=1 cm, % seperation between body and page edge from the top
+    bottom=2 cm, % seperation between body and page edge from the bottom
+    left=1.35 cm, % seperation between body and page edge from the left
+    right=1.35 cm, % seperation between body and page edge from the right
+    footskip=1.0 cm, % seperation between body and footer
+    % showframe % for debugging 
+]{geometry} % for adjusting page geometry
+\usepackage{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{array} % tabularx requires this
+\usepackage[dvipsnames]{xcolor} % for coloring text
+\definecolor{primaryColor}{RGB}{0, 0, 0} % define primary color
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[document]{ragged2e}
+\usepackage[
+    pdftitle={Abhinav Unmesh's Resume},
+    pdfauthor={Abhinav Unmesh},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page brake right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+
+% Ensure that generate pdf is machine readable/ATS parsable:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\usepackage{charter}
+
+% Some settings:
+\raggedright
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0.15cm} % set column seperation
+\pagenumbering{gobble} % no page numbering
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    % left space:
+    -1pt
+}{
+    % top space:
+    0.3 cm
+}{
+    % bottom space:
+    0.2 cm
+}% section title spacing
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$} % custom bullet points
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0 cm + 10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights
+
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights for bullet entries
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0 cm + 0.00001 cm
+    }{
+        0 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{threecolentry}[3][]{
+    \onecolentry
+    \def\thirdColumn{#3}
+    \setcolumnwidth{, \fill, 4.5 cm}
+    \begin{paracol}{3}
+    {\raggedright #2} \switchcolumn
+}{
+    \switchcolumn \raggedleft \thirdColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for three column entries
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+} % new environment for the header
+
+\newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
+  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
+    \put(
+        \LenToUnit{\paperwidth-2 cm-0 cm+0.05cm},
+        \LenToUnit{\paperheight-1.0 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{
+        \small\color{gray}\textit{Last updated in September 2024}\hspace{\widthof{Last updated in September 2024}}
+    }}}%
+  }%
+}%
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+
+% new command for external links:
+
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{$|$}
+    \begin{header}
+        \raggedright
+        \fontsize{25 pt}{25 pt}\selectfont ABHINAV UNMESH
+        
+        \vspace{3 pt}
+        \normalsize
+        \textbf{LinkedIn:} \href{https://www.linkedin.com/in/abhinav-unmesh-481676237/}{\textcolor{blue}{\underline{https://www.linkedin.com/in/abhinav-unmesh-481676237/}}}
+        \hfill \mbox{\hrefWithoutArrow{}{\textbf{Email:} abhinavunmesh11@gmail.com}} 
+        \mbox{\hrefWithoutArrow{https://github.com/CodeBeigner}{\textbf{GitHub: }{\textcolor{blue}{\underline{https://github.com/CodeBeigner}}}}} 
+        \hspace{6.4cm}\mbox{\hrefWithoutArrow{}{\textbf{Mobile:} +91-8454012594}}
+    \end{header}
+    
+    \vspace{5 pt - 0.15 cm}
+
+
+% EDUCATION SECTION
+\section{EDUCATION}
+\vspace{0.08in}
+
+\begin{twocolentry}{
+    \textit{September 2021 - June 2025}
+}
+    \textbf{SRM Institute of Science and Technology} \\
+    Bachelor of Technology in Electronics and Communication Engineering
+\end{twocolentry}
+
+\vspace{0.08in}
+\begin{onecolentry}
+    \textbf{CGPA:} 9.83/10.0 (\href{https://drive.google.com/file/d/1UxU1n45ngDTgxhPMThkUO6uy7PWdAKvQ/view?usp=sharing}{\textcolor{blue}{\underline{Transcript}}})
+\end{onecolentry}
+
+\vspace{0.1in}
+\begin{twocolentry}{
+    \textit{April 2018 - July 2021}
+}
+    \textbf{Kendriya Vidyalaya I.N.S Hamla} \\
+    CBSE (Physics, Chemistry, Mathematics \& Computer Science)
+\end{twocolentry}
+
+\vspace{0.08in}
+\begin{onecolentry}
+    \textbf{Class XII:} 94.2\% (\href{https://drive.google.com/file/d/1Vx785fc4aj1feK2NFhUeefAC5ZdKUr4d/view?usp=sharing}{\textcolor{blue}{\underline{Transcript}}}) \\
+    \textbf{Class X:} 89.0\% (\href{https://drive.google.com/file/d/1Mnswsmqsp_qS1JFfSfVuZsrBhRuxAhpz/view?usp=sharing}{\textcolor{blue}{\underline{Transcript}}})
+\end{onecolentry}
+
+\vspace{0.1in}
+
+% TECHNICAL SKILLS SECTION - ATS Optimized
+\section{TECHNICAL SKILLS}
+\vspace{0.08in}
+
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{Programming Languages:} Java, Python, TypeScript, JavaScript, SQL, HTML, CSS
+        \item \textbf{Software Development:} Spring Boot, React.js, Node.js, RESTful APIs, Microservices Architecture
+        \item \textbf{Database \& Cloud:} PostgreSQL, MySQL, MongoDB, Redis, AWS, Docker, CI/CD
+        \item \textbf{Machine Learning \& AI:} TensorFlow, Keras, Scikit-learn, Pandas, NumPy, Matplolib, seaborn
+        \item \textbf{Development Tools:} Git/GitHub, Visual Studio Code, IntelliJ IDEA, Jupyter Notebook, Postman, Datadog
+        \item \textbf{System Design:} Multithreading, LLD, OOPS, Socket Programming, Performance Optimization
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.1in}
+
+% WORK EXPERIENCE SECTION - Enhanced for ATS
+\section{PROFESSIONAL EXPERIENCE}
+\vspace{0.08in}
+
+\begin{twocolentry}{
+    \textit{February 2025 - Present}
+}
+    \textbf{Applied AI [Support]} \\
+    DevRev, Chennai, Tamil Nadu
+\end{twocolentry}
+
+\vspace{0.08in}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Developed automation tools using TypeScript and JavaScript to streamline internal operations and improve productivity by 40\%
+        \item Utilized DuckDB with SQL for querying complex JSON structures and fact tables, enabling data-driven insights and decision-making
+        \item Handled L2 and L3 queries including bug reports and requests, enhancing customer experience and satisfaction
+        \item Designed and managed SQL-based dashboards for monitoring key metrics and built snap-in automations to simplify workflows
+        \item Leveraged Datadog for advanced debugging, increasing debugging speed by 70\% and maintaining enterprise-grade reliability
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.1in}
+\begin{twocolentry}{
+    \textit{June 2023 - July 2023}
+}
+    \textbf{Data Analytics Intern} \\
+    Reserve Bank of India (RBI), Mumbai, Maharashtra
+\end{twocolentry}
+
+\vspace{0.08in}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Conducted exploratory data analysis (EDA) on 137-variable SAARC countries database using Python and statistical tools
+        \item Analyzed data gaps and performance trends (2016-2022) across 8 SAARC nations for economic evaluation
+        \item Managed large datasets and streamlined data management processes, contributing to RBI's data migration initiative
+        \item \textbf{Project:} \href{https://drive.google.com/file/d/1R5NxBW0nVJKTRasEjq_bL-3bSBm-0_3Q/view?usp=sharing}{\textcolor{blue}{\underline{SAARC Economic Data Analysis}}}
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.15in}
+
+% PROJECTS SECTION - ATS Optimized with Technical Keywords
+\section{TECHNICAL PROJECTS}
+\vspace{0.08in}
+
+\begin{twocolentry}{
+    \textit{August 2025 - Present}
+}
+    \textbf{Enterprise Microservices Platform} \\
+    AI-Powered Customer Feedback \& Survey Automation (SaaS)
+\end{twocolentry}
+
+\vspace{0.08in}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Architected and developed enterprise-grade microservices platform with 4 independent services, designed to scale to 10,000+ concurrent users with 99.9\% uptime and sub-200ms API response times
+        \item Implemented JWT-based authentication system with RBAC and OAuth integration, processing user management across multi-tenant architecture with enterprise-grade security compliance
+        \item Built sophisticated survey management engine supporting 50+ question types, advanced logic branching, multi-language support, and real-time analytics processing over 1M+ survey responses
+        \item \textbf{Technologies:} Java Spring Boot, React, TypeScript, PostgreSQL, Redis, MongoDB, Docker, Kong API Gateway, AWS, Apache Kafka, Elasticsearch
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.1in}
+\begin{twocolentry}{
+    \textit{June 2025 - July 2025}
+}
+    \textbf{System Architecture Project} \\
+    High-Performance Multithreaded Web Server
+\end{twocolentry}
+
+\vspace{0.08in}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Designed and implemented three distinct server architectures (Single-threaded, Multi-threaded, Thread Pool) demonstrating performance scalability and concurrency handling in Java networking applications
+        \item Achieved 300\% improvement in concurrent client handling using multi-threaded approach and 500\% improvement with thread pool architecture, supporting 50+ concurrent connections
+        \item Implemented efficient resource management using Java ExecutorService with configurable thread pool sizes, reducing memory overhead by 40\% and improving response times by 60\% under high load
+        \item \textbf{Technologies:} Java, Socket Programming, Multithreading, ExecutorService, Concurrent Programming, Network Programming, Performance Optimization
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.1in}
+\begin{twocolentry}{
+    \textit{July 2024 - October 2024}
+}
+    \textbf{Machine Learning Project} \\
+    Atrial Fibrillation Detection using Deep Learning
+\end{twocolentry}
+
+\vspace{0.08in}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Developed deep learning model using spatial channel attention CNN achieving 95.90\% precision in detecting atrial fibrillation from ECG signals
+        \item Implemented detection pipeline processing 500 scalogram images and 108 AFIB images using continuous wavelet transform (CWT) and deep learning techniques
+        \item \textbf{Technologies:} Python, TensorFlow, Keras, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn
+    \end{highlights}
+\end{onecolentry}
+
+
+\vspace{0.15in}
+
+% CERTIFICATIONS SECTION
+\section{CERTIFICATIONS \& ACHIEVEMENTS}
+\vspace{0.08in}
+
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{CME Group Trade-up Challenge 2024} - 3rd Place (\href{https://drive.google.com/file/d/1xWQx3klVR-jfgWzgZsvesdcOWv8BrVPh/view?usp=sharing}{\textcolor{blue}{\underline{Certificate}}})
+        \item \textbf{IBM Computer Vision Certificate} - Introduction to Computer Vision (\href{https://drive.google.com/file/d/1KYCe9Ee8WxCdS2n8wCCiDzRgAT0vQ2Zn/view?usp=sharing}{\textcolor{blue}{\underline{Certificate}}})
+        \item \textbf{Advanced Functional Materials and Devices Conference} - February 2024
+        \item \textbf{3D Character Art Workshop} - Workflow of 3D Character Art (\href{https://drive.google.com/file/d/1v_3oTMoiGMJbtZ6YwNDbta4T_T-EW5GX/view?usp=sharing}{\textcolor{blue}{\underline{Certificate}}})
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.15in}
+
+% SCHOLARSHIPS SECTION
+\section{ACADEMIC ACHIEVEMENTS}
+\vspace{0.08in}
+
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{Performance Based Scholarship} - Consistently ranked among top 5 in ECE department (4th place in 2nd, 3rd and 4th years, 9th place in 1st year)
+        \item Demonstrated exceptional academic excellence with CGPA of 9.83/10.0 and consistent top-tier performance
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.1in}
+
+% EXTRA-CURRICULAR SECTION
+\section{LEADERSHIP \& ACTIVITIES}
+\vspace{0.08in}
+
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{Inter-Hostel Football Tournament Winner} - Led team to victory among 17 hostels during SRM hostel days event (March 2023)
+        \item \textbf{Programming} - Active on LeetCode, GFG and Codechef platforms for continuous skill development
+    \end{highlights}
+\end{onecolentry}
+
+\vspace{0.1in}
+
+% LANGUAGES SECTION
+\section{LANGUAGES}
+\vspace{0.08in}
+
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{English} - Professional Working Proficiency
+        \item \textbf{Hindi} - Native Proficiency
+    \end{highlights}
+\end{onecolentry}
+
+% Add last updated text
+\placelastupdatedtext
+
+\end{document}
